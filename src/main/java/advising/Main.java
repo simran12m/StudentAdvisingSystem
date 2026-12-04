@@ -1,14 +1,17 @@
 package advising;
 
 import advising.model.*;
+import advising.repository.*;
 import java.time.LocalDateTime;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Student student = new Student("S001", "Alice");
+        AppointmentRepository repository =
+                new InMemoryAppointmentRepository();
 
+        Student student = new Student("S001", "Alice");
         Advisor advisor = new Advisor("A001", "John");
 
         Appointment appointment = new Appointment(
@@ -20,7 +23,16 @@ public class Main {
                 30
         );
 
-        System.out.println("Student Advising Appointment System");
-        System.out.println(appointment);
+        repository.save(appointment);
+
+        System.out.println("Appointment saved.");
+
+        repository.findById("AP001")
+                .ifPresent(System.out::println);
+
+        System.out.println(
+                "\nTotal appointments: "
+                + repository.findAll().size()
+        );
     }
 }
